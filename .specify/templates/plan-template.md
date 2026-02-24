@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **Spec-First Documentation**: `spec.md` captures current behavior and
+  acceptance scenarios before implementation tasks are finalized.
+- **Brownfield Preservation**: Plan avoids unnecessary UI rewrites and documents
+  any intentional UI deltas with rationale.
+- **Behavior Parity**: Existing behavior baseline is identified and mapped to
+  validation steps.
+- **Accessibility (WCAG 2.1 AA)**: Plan includes explicit checks for contrast,
+  keyboard access, focus visibility, and semantic structure.
+- **Audit Traceability**: Requirements, plan decisions, and tasks are linked via
+  user story references and measurable acceptance criteria.
 
 ## Project Structure
 

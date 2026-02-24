@@ -12,6 +12,10 @@ description: "Task list template for feature implementation"
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
+**Brownfield Rule**: For already-implemented features, tasks MUST prioritize
+validation and minimal gap fixes over full rewrites unless explicitly required
+by `spec.md`.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
@@ -245,6 +249,8 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
+- Include accessibility verification tasks aligned to WCAG 2.1 AA when UI is in scope
+- Include at least one traceability task confirming requirements map to implemented behavior
 - Verify tests fail before implementing
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
