@@ -46,6 +46,7 @@ interface ProcessingStep {
 
 export default function App() {
   const [currentStep, setCurrentStep] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
   const [showProcessingDialog, setShowProcessingDialog] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentSample, setCurrentSample] = useState(1);
@@ -243,6 +244,16 @@ export default function App() {
     ]);
   };
 
+  // FR-011: Filter samples by vendor name and transaction ID using case-insensitive substring matching
+  const filteredSamples = samples.filter((sample) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      sample.vendor.toLowerCase().includes(query) ||
+      sample.transactionId.toLowerCase().includes(query)
+    );
+  });
+
   return (
     <div className="flex h-screen bg-gray-50">
       {/* Sidebar */}
@@ -368,8 +379,10 @@ export default function App() {
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <Input
                       type="text"
-                      placeholder="Search"
+                      placeholder="Search by vendor or transaction ID"
                       className="pl-9 h-9"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
                     />
                   </div>
                   <Button variant="ghost" size="sm" className="text-sm">
@@ -401,7 +414,7 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody>
-                      {samples.map((sample) => (
+                      {filteredSamples.map((sample) => (
                         <tr key={sample.id} className="border-b hover:bg-gray-50">
                           <td className="px-4 py-4">
                             <Checkbox
